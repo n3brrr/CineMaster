@@ -15,11 +15,7 @@ test.describe('search', () => {
     await expect(page.getByRole('heading', { name: 'Laser Kitchen' })).toHaveCount(0);
   });
 
-  // Known bug: after a search with no results, the infinite-scroll observer in
-  // Home.tsx calls fetchMovies(true). That clears the error and sets loading to
-  // true, and doFetch returns early without resetting it, so the loader stays on
-  // screen and the message never shows. Enable this test once that is fixed.
-  test.fixme('says when a search has no results', async ({ page }) => {
+  test('says when a search has no results', async ({ page }) => {
     await mockTmdb(page, { searchResults: [] });
 
     await page.goto('/');

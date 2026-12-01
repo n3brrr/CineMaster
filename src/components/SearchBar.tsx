@@ -26,7 +26,7 @@ export default function SearchBar({
       )}
       <input
         type="text"
-        placeholder={text}
+        aria-label="Search movies"
         value={text}
         onChange={(e) => setText(e.target.value)}
         className="text-white border border-red-500/30 rounded-lg p-2 w-full bg-black 

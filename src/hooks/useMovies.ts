@@ -73,6 +73,9 @@ export default function useMovies() {
     }, [query, genre, sortBy]);
 
     const fetchMovies = useCallback((isNextPage: boolean = false) => {
+        // Nothing to load: leave loading and error untouched so the current result stays visible.
+        if (isNextPage && currentPageRef.current >= totalPagesRef.current) return;
+
         setLoading(true);
         setError(null);
         doFetch(isNextPage);

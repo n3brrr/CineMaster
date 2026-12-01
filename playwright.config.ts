@@ -20,8 +20,15 @@ export default defineConfig({
     { name: 'mobile', use: { ...devices['Pixel 7'] } },
   ],
   webServer: {
-    command: 'pnpm run build && pnpm run preview --port 4173 --strictPort',
+    // Locally the build runs first, so the preview never serves a stale dist/.
+    // In CI the build is its own step (ci.yml) and Playwright starts vite directly:
+    // pnpm in between leaves the real server alive after the tests end, and the
+    // CI job then hangs until it is cancelled.
+    command: process.env.CI
+      ? 'node node_modules/vite/bin/vite.js preview --port 4173 --strictPort'
+      : 'pnpm run build && pnpm run preview --port 4173 --strictPort',
     url: 'http://localhost:4173',
     reuseExistingServer: !process.env.CI,
+    gracefulShutdown: { signal: 'SIGTERM', timeout: 5000 },
   },
 });

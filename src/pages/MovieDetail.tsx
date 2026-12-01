@@ -1,4 +1,4 @@
-import { useNavigate, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import useMoviesDetails from "../hooks/useMoviesDetails";
 import Loading from "../components/Loading/Loading";
 import ShineBorderButton from "../components/ShineBorderButton";
@@ -6,8 +6,24 @@ import AnimatedShinyText from "../components/AnimatedShinyText";
 
 export default function MovieDetail() {
   const { id } = useParams<{ id: string }>();
-  const { movie } = useMoviesDetails(id!);
+  const { movie, error } = useMoviesDetails(id!);
   const navigate = useNavigate();
+
+  if (error) {
+    return (
+      <div className="min-h-screen bg-black text-white flex flex-col items-center justify-center gap-6 p-10">
+        <p
+          role="alert"
+          className="bg-red-900/20 border border-red-500 text-red-200 p-4 rounded-lg text-center"
+        >
+          {error}
+        </p>
+        <Link to="/" className="underline">
+          ← Back to Home
+        </Link>
+      </div>
+    );
+  }
 
   if (!movie) {
     return <Loading />;

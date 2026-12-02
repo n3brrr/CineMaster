@@ -1,6 +1,6 @@
 # Plan: tests e2e, job de CI separado y Dependabot agrupado
 
-**Estado:** pendiente de revisión. No se ha ejecutado ningún paso. Este fichero no está commiteado.
+**Estado:** ejecutado. Pasos 1–7 en `dev` (PR #19 y #20 fusionados) y verificados con `pnpm run check` y `pnpm run test:e2e` (26 pasados, 2 omitidos: el test de layout móvil solo corre en el project `mobile`). Este documento se incluye en el PR `dev → main`.
 
 **Origen:** plan 2 de `/analisis`, aprobado parcialmente por el usuario: `aria-label` en el buscador, corrección del detalle sin error, job de CI separado, Playwright como dependencia de desarrollo con tests, sin test de integración real, Dependabot agrupado y actualización de dependencias probada en un entorno temporal antes de subirla.
 

@@ -1,19 +1,19 @@
 # Plan: base del repositorio, tests e2e y README
 
-**Estado:** pendiente de aprobación. Paso 0 (check de Dependabot) hecho.
+**Estado:** pendiente de aprobación. Paso 0 (check de Dependabot): corrección en `dev` hecha y subida; el comentario en el PR #23 está pendiente.
 **Origen:** análisis `/analisis` del 2026-12-02 (solo lectura).
 **Punto de partida verificado:** `pnpm run check` pasa en `dev`; `pnpm run test:e2e` da 26 pasados y 2 omitidos; tres repeticiones dan 78 pasados y 6 omitidos, sin tests inestables.
 
 ---
 
-## 0. Paso previo: check de Dependabot (hecho)
+## 0. Paso previo: check de Dependabot (corrección en `dev` hecha; PR #23 pendiente)
 
 - **Hallazgo:** el PR #23 (grupo `npm-major`, contra `dev`) sube `typescript` de 6.0.3 a 7.0.2. `typescript-eslint` 8.74 no soporta TypeScript 7, así que `pnpm run lint` falla en CI con «typescript-eslint does not support TS 7.0». El job `check` queda en rojo.
 - **Causa:** Dependabot agrupa los saltos *major* y no sabe que `typescript-eslint` aún no los soporta.
 - **Corrección:** regla `ignore` en `.github/dependabot.yml` para `typescript` con `version-update:semver-major`, con un comentario que explica el motivo. Se quita cuando `typescript-eslint` soporte TS 7.
 - **Commit:** `ci(dependabot): ignore TypeScript 7 until typescript-eslint supports it`.
 - **Verificación:** YAML válido (PyYAML), `pnpm run check` en `dev` sin errores con TypeScript 6.0.3.
-- **PR #23:** comentario `@dependabot ignore typescript major version` para que Dependabot deje de proponer TS 7 y cierre o rehaga el PR sin ese salto.
+- **PR #23 (pendiente):** sigue abierto con el check en rojo por TS 7. Falta comentar `@dependabot ignore typescript major version` en el PR para que Dependabot deje de proponer TS 7 y rehaga el PR sin ese salto. El comando no se ha ejecutado: la acción fue denegada en esta sesión.
 - **Pendiente:** Dependabot puede leer la configuración de la rama por defecto (`main`) y no de `dev`. Hasta que `dev` llegue a `main`, puede seguir proponiendo TS 7. Comprobar tras el merge.
 
 ---

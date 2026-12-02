@@ -13,7 +13,8 @@
 - **Corrección:** regla `ignore` en `.github/dependabot.yml` para `typescript` con `version-update:semver-major`, con un comentario que explica el motivo. Se quita cuando `typescript-eslint` soporte TS 7.
 - **Commit:** `ci(dependabot): ignore TypeScript 7 until typescript-eslint supports it`.
 - **Verificación:** YAML válido (PyYAML), `pnpm run check` en `dev` sin errores con TypeScript 6.0.3.
-- **PR #23 (pendiente):** sigue abierto con el check en rojo por TS 7. Falta comentar `@dependabot ignore typescript major version` en el PR para que Dependabot deje de proponer TS 7 y rehaga el PR sin ese salto. El comando no se ha ejecutado: la acción fue denegada en esta sesión.
+- **PR #23:** el usuario lo fusionó en `dev` (`93f6268`) con el check todavía en rojo. Eso dejó TypeScript 7.0.2 en `dev` y el lint roto. Se corrige con `e1448ba` (`fix(deps): restore TypeScript 6 until typescript-eslint supports 7`), que fija `typescript` a `~6.0.3`. La regla `ignore` evita nuevas propuestas de TS 7, pero no revierte lo ya fusionado.
+- **Comentario en PR #23:** no hace falta; el PR está cerrado. El comando `@dependabot ignore typescript major version` no se ha publicado.
 - **Pendiente:** Dependabot puede leer la configuración de la rama por defecto (`main`) y no de `dev`. Hasta que `dev` llegue a `main`, puede seguir proponiendo TS 7. Comprobar tras el merge.
 
 ---

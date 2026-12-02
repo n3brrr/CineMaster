@@ -35,4 +35,12 @@ test.describe('movie detail', () => {
     await expect(page.getByRole('alert')).toHaveText('Error al cargar la película');
     await expect(page.getByRole('link', { name: '← Back to Home' })).toHaveAttribute('href', '/');
   });
+
+  test('shows an error for a movie id that does not exist', async ({ page }) => {
+    await mockTmdb(page);
+
+    await page.goto('/movie/999');
+
+    await expect(page.getByRole('alert')).toHaveText('Error al cargar la película');
+  });
 });

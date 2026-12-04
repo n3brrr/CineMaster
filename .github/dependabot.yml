@@ -6,6 +6,12 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
+    # typescript-eslint 8.x does not support TypeScript 7 yet: its lint step fails
+    # with "typescript-eslint does not support TS 7.0". Keep TypeScript on 6.x
+    # until typescript-eslint supports 7.x, then remove this rule.
+    ignore:
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
     groups:
       npm-minor-and-patch:
         patterns: ["*"]

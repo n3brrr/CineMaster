@@ -6,7 +6,7 @@ interface AnimatedShinyTextProps {
   className?: string;
 }
 
-export default function AnimatedShinyText({ children, className }: AnimatedShinyTextProps) {
+export default function AnimatedShinyText({ children, className = '' }: AnimatedShinyTextProps) {
   const textRef = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
@@ -20,11 +20,11 @@ export default function AnimatedShinyText({ children, className }: AnimatedShiny
   }, []);
 
  return (
-    <h2
+    <h1
         ref={textRef}
         className={`inline-block bg-gradient-to-r from-white via-white/40 to-white bg-[length:200%_auto] bg-clip-text text-transparent text-[40px] font-bold mb-5 ${className}`}
     >
         {children}
-    </h2>
+    </h1>
     );
 }

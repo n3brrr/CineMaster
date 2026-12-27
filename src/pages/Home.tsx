@@ -54,11 +54,10 @@ export default function Home() {
     <div className="m-15 max-w-[50%] mx-auto">
       <StarryBackground />
       {/* Title serves as a reset button for the application state */}
-      <h1
-        className="text-6xl text-center text-white tracking-wider font-bold uppercase mt-5 cursor-crosshair"
-        onClick={resetFilters}
-      >
-        CineMaster
+      <h1 className="text-6xl text-center text-white tracking-wider font-bold uppercase mt-5">
+        <button type="button" onClick={resetFilters} className="uppercase cursor-crosshair">
+          CineMaster
+        </button>
       </h1>
 
       {error && (

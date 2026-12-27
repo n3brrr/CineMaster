@@ -61,10 +61,10 @@ export default function MovieDetail() {
           <p
             className={`font-bold ${
               movie.vote_average > 7
-                ? "bg-green-500 rounded-full w-fit px-2 py-1 shadow-lg"
+                ? "bg-green-700 rounded-full w-fit px-2 py-1 shadow-lg"
                 : movie.vote_average > 5
-                  ? "bg-yellow-500/90 rounded-full w-fit px-2 py-1 shadow-lg"
-                  : "bg-red-500 rounded-full w-fit px-2 py-1 shadow-lg"
+                  ? "bg-yellow-500 text-black rounded-full w-fit px-2 py-1 shadow-lg"
+                  : "bg-red-600 rounded-full w-fit px-2 py-1 shadow-lg"
             }`}
           >
             {movie.vote_average.toFixed(1)}
@@ -73,13 +73,8 @@ export default function MovieDetail() {
             {movie?.release_date}
           </p>
         </div>
-        <ShineBorderButton>
-        <button
-          onClick={() => navigate(-1)}
-          className="rounded-lg p-2 cursor-pointer tex-red-500/70"
-        >
+        <ShineBorderButton onClick={() => navigate(-1)}>
           ← Back to Home
-        </button>
         </ShineBorderButton>
       </div>
     </div>

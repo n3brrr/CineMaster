@@ -15,7 +15,7 @@ export default function GenreFilters({
   return (
     <div className="flex flex-wrap justify-center gap-3 mb-8">
       {genres.map((genre) => (
-        <ShineButton onClick={() => onGenreClick(genre.id, genre.name)}>
+        <ShineButton key={genre.id} onClick={() => onGenreClick(genre.id, genre.name)}>
           {genre.name}
         </ShineButton>
       ))}

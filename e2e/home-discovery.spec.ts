@@ -24,4 +24,14 @@ test.describe('home discovery', () => {
     await expect.poll(() => mock.requests.some((params) => params.get('page') === '2')).toBe(true);
     await expect(page.getByRole('heading', { name: 'Little Moth' })).toBeVisible();
   });
+
+  test('shows an error when the popular movies cannot be loaded', async ({ page }) => {
+    await mockTmdb(page, { status: { discover: 500 } });
+
+    await page.goto('/');
+
+    await expect(
+      page.getByText('Hubo un problema al cargar las películas, intenta de nuevo'),
+    ).toBeVisible();
+  });
 });

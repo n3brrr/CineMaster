@@ -23,10 +23,10 @@ export default function MovieCard({ movie }: { movie: Movie }) {
           <p
             className={`font-bold ${
               movie.vote_average > 7
-                ? "text-white bg-green-500 rounded-full w-fit px-2 shadow-lg"
+                ? "text-white bg-green-700 rounded-full w-fit px-2 shadow-lg"
                 : movie.vote_average > 5
-                  ? "text-white bg-yellow-500 rounded-full w-fit px-2 shadow-lg"
-                  : "text-white bg-red-500 rounded-full w-fit px-2 shadow-lg"
+                  ? "text-black bg-yellow-500 rounded-full w-fit px-2 shadow-lg"
+                  : "text-white bg-red-600 rounded-full w-fit px-2 shadow-lg"
             }`}
           >
             {movie.vote_average.toFixed(1)}

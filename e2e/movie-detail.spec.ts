@@ -9,7 +9,7 @@ test.describe('movie detail', () => {
     await page.getByRole('link', { name: /Night Harbor/ }).click();
 
     await expect(page).toHaveURL(/\/movie\/101$/);
-    await expect(page.getByRole('heading', { name: 'Night Harbor', level: 2 })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Night Harbor', level: 1 })).toBeVisible();
     await expect(page.getByText('2h 5min')).toBeVisible();
   });
 
@@ -20,9 +20,7 @@ test.describe('movie detail', () => {
     await page.getByRole('link', { name: /Night Harbor/ }).click();
     await expect(page).toHaveURL(/\/movie\/101$/);
 
-    // ShineBorderButton nests a <button> inside another <button>, so the role
-    // query matches two elements. The text resolves to the one with the handler.
-    await page.getByText('← Back to Home', { exact: true }).click();
+    await page.getByRole('button', { name: '← Back to Home' }).click();
 
     await expect(page).toHaveURL(/\/$/);
   });
@@ -34,5 +32,13 @@ test.describe('movie detail', () => {
 
     await expect(page.getByRole('alert')).toHaveText('Error al cargar la película');
     await expect(page.getByRole('link', { name: '← Back to Home' })).toHaveAttribute('href', '/');
+  });
+
+  test('shows an error for a movie id that does not exist', async ({ page }) => {
+    await mockTmdb(page);
+
+    await page.goto('/movie/999');
+
+    await expect(page.getByRole('alert')).toHaveText('Error al cargar la película');
   });
 });

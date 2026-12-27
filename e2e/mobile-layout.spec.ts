@@ -22,7 +22,7 @@ test.describe('mobile layout', () => {
     await mockTmdb(page);
 
     await page.goto('/movie/101');
-    await expect(page.getByRole('heading', { name: 'Night Harbor', level: 2 })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Night Harbor', level: 1 })).toBeVisible();
 
     expect(await hasHorizontalScroll(page)).toBe(false);
   });

@@ -8,6 +8,7 @@ export default function SortSelector({
   return (
     <div className="flex justify-end mb-4 sm:justify-center">
       <select
+        aria-label="Sort movies"
         value={currentSort}
         onChange={(e) => onSortChange(e.target.value)}
         className="bg-black text-white border border-red-500/30 rounded-lg p-2 focus:outline-none"

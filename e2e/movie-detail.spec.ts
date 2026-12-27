@@ -9,7 +9,7 @@ test.describe('movie detail', () => {
     await page.getByRole('link', { name: /Night Harbor/ }).click();
 
     await expect(page).toHaveURL(/\/movie\/101$/);
-    await expect(page.getByRole('heading', { name: 'Night Harbor', level: 2 })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Night Harbor', level: 1 })).toBeVisible();
     await expect(page.getByText('2h 5min')).toBeVisible();
   });
 
@@ -20,9 +20,7 @@ test.describe('movie detail', () => {
     await page.getByRole('link', { name: /Night Harbor/ }).click();
     await expect(page).toHaveURL(/\/movie\/101$/);
 
-    // ShineBorderButton nests a <button> inside another <button>, so the role
-    // query matches two elements. The text resolves to the one with the handler.
-    await page.getByText('← Back to Home', { exact: true }).click();
+    await page.getByRole('button', { name: '← Back to Home' }).click();
 
     await expect(page).toHaveURL(/\/$/);
   });

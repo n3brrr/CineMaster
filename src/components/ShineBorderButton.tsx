@@ -3,9 +3,10 @@ import gsap from 'gsap';
 
 interface ShineBorderProps {
   children: React.ReactNode;
+  onClick?: () => void;
 }
 
-export default function ShineBorder({ children }: ShineBorderProps) {
+export default function ShineBorder({ children, onClick }: ShineBorderProps) {
   const shineRef = useRef<HTMLDivElement>(null);
 
  useEffect(() => {
@@ -19,7 +20,11 @@ export default function ShineBorder({ children }: ShineBorderProps) {
   }, []);
 
   return ( 
-    <button className="relative rounded-lg px-6 py-2 overflow-hidden ">
+    <button
+      type="button"
+      onClick={onClick}
+      className="relative rounded-lg px-8 py-4 overflow-hidden cursor-pointer"
+    >
       <div className="absolute inset-0 rounded-lg overflow-hidden ">
         <div
           ref={shineRef}

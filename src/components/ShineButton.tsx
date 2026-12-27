@@ -21,7 +21,7 @@ export default function ShineButton({ children, onClick }: ShineButtonProps) {
     <button
       onClick={onClick}
       onMouseEnter={handleMouseEnter}
-      className="relative overflow-hidden rounded-lg p-2 px-6 bg-red-500 text-white font-bold"
+      className="relative overflow-hidden rounded-lg p-2 px-6 bg-red-600 text-white font-bold"
     >
       <div
         ref={shineRef}

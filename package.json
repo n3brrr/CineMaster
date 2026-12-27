@@ -7,8 +7,9 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
-    "check": "pnpm run lint && pnpm run build",
+    "check": "pnpm run lint && pnpm run test:api && pnpm run build",
     "preview": "vite preview",
+    "test:api": "node --test \"tests/**/*.test.ts\"",
     "test:e2e": "playwright test",
     "test:e2e:ui": "playwright test --ui"
   },

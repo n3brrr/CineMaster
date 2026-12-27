@@ -5,7 +5,9 @@
 - Package manager: **pnpm** (not npm)
 - Smooth scroll: Lenis (init in `src/main.tsx:8`)
 - Routing: react-router-dom with `BrowserRouter`
-- No test framework, no CI, no global state library
+- Tests: Playwright e2e in `e2e/`; `api/tmdb.ts` unit tests in `tests/api/` (built-in `node:test`, needs Node 22.18+)
+- CI: `.github/workflows/ci.yml` (`check` is required, `e2e` is not)
+- No global state library
 
 ## Commands
 ```bash
@@ -13,6 +15,9 @@ pnpm dev        # dev server (HMR)
 pnpm build      # tsc -b && vite build (project references)
 pnpm lint       # eslint . (flat config)
 pnpm preview    # vite preview
+pnpm check      # lint + API tests + build (what CI runs)
+pnpm test:api   # API proxy tests (never call TMDB)
+pnpm test:e2e   # Playwright suite
 ```
 
 ## TypeScript quirks

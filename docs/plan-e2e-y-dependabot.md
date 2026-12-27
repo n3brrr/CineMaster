@@ -169,7 +169,7 @@ Reglas: localizadores semánticos, aserciones web-first, sin `waitForTimeout`, s
 
 1. **Clon temporal** en el scratchpad, sin remoto, para que no pueda hacer push:
    ```bash
-   git clone --branch dev "D:/FuckEstudios/Idiomas/Webs/CineMaster" "<scratchpad>/deps-test"
+   git clone --branch dev "<repo-path>" "<scratchpad>/deps-test"
    cd "<scratchpad>/deps-test" && git remote remove origin
    ```
 2. **Línea base** (antes de actualizar), para atribuir cualquier fallo:
